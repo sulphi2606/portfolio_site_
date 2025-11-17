@@ -1,0 +1,15 @@
+<!-- templates/accounts/profile.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ profile.user.username }}'s Profile</title>
+</head>
+<body>
+    <h1>{{ profile.user.username }}'s Profile</h1>
+    <p><strong>Full Name:</strong> {{ profile.full_name }}</p>
+    <p><strong>Email:</strong> {{ profile.contact_email }}</p>
+    <p><strong>Phone:</strong> {{ profile.phone_number }}</p>
+    <p><strong>Bio:</strong> {{ profile.bio }}</p>
+    <p><strong>Skills:</strong> {{ profile.skills }}</p>
+</body>
+</html>

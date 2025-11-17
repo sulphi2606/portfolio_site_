@@ -1,0 +1,65 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}{{ profile.full_name }} - Profile{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card mb-4">
+        <div class="card-body">
+            <h1 class="card-title">{{ profile.full_name }}</h1>
+            <p><strong>Email:</strong> {{ profile.contact_email }}</p>
+            <p><strong>Phone:</strong> {{ profile.phone_number }}</p>
+            <p><strong>Location:</strong> {{ profile.location }}</p>
+            <p><strong>Skills:</strong> {{ profile.skills }}</p>
+            <p><strong>Bio:</strong> {{ profile.bio }}</p>
+        </div>
+    </div>
+
+    <div class="mb-4">
+        <h3>Projects</h3>
+        {% for project in profile.projects.all %}
+            <div class="card mb-2">
+                <div class="card-body">
+                    <h5 class="card-title">{{ project.title }}</h5>
+                    <p class="card-text">{{ project.description }}</p>
+                </div>
+            </div>
+        {% empty %}
+            <p>No projects added.</p>
+        {% endfor %}
+    </div>
+
+    <div class="mb-4">
+        <h3>Education</h3>
+        <ul class="list-group">
+            {% for edu in profile.educations.all %}
+                <li class="list-group-item">{{ edu.degree }} - {{ edu.institution }} ({{ edu.year }})</li>
+            {% empty %}
+                <li class="list-group-item">No education added.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="mb-4">
+        <h3>Experience</h3>
+        <ul class="list-group">
+            {% for exp in profile.experiences.all %}
+                <li class="list-group-item">{{ exp.title }} at {{ exp.company }} ({{ exp.duration }})</li>
+            {% empty %}
+                <li class="list-group-item">No experience added.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="mb-4">
+        <h3>Certifications</h3>
+        <ul class="list-group">
+            {% for cert in profile.certifications.all %}
+                <li class="list-group-item">{{ cert.name }} - {{ cert.issuer }} ({{ cert.date }})</li>
+            {% empty %}
+                <li class="list-group-item">No certifications added.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}
